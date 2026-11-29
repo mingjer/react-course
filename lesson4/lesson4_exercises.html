@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin-top: 0px;
+            margin-bottom: 0px;
+        }
+
+        .input {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border-width: 1px;
+            font-size: 15px;
+            flex-grow: 1;
+            margin-bottom: 20px;
+            margin-right: 20px;
+        }
+
+        .Btn {
+            background-color: rgb(25, 135, 84);
+            color: white;
+            padding: 12px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .onBtn {
+            background-color: rgb(25, 135, 84);
+            color: white;
+            padding: 12px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .offBtn {
+            background-color: rgb(220, 53, 69);
+            color: white;
+            padding: 12px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btnWrapper {
+            background-color: rgb(222, 222, 222);
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            align-items: center;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+            
+        function App(){
+            // 4a, 4b, 4c
+            // const [isButtonOn, setIsButtonOn] = React.useState(true);
+
+            // function updateTxt(){
+            //     setIsButtonOn(!isButtonOn)
+            // }
+
+            // return(
+            // <>
+            //     <button 
+            //         className = {isButtonOn ? "onBtn" : "offBtn"} 
+            //         onClick = {updateTxt}
+            //     >
+            //         {isButtonOn ? "ON" : "OFF"}
+            //     </button>   
+            // </>
+            // );
+
+            // 4d, 4e
+            // const [showPassword, setShowPassword] = React.useState(false)
+            // function showPwd(){
+            //     setShowPassword(!showPassword)
+            // }
+            // return (
+            //     <>
+            //         <p>Hello, welcome to my website</p>
+            //         <input 
+            //             placeholder = "Email"
+            //             className = "input"
+            //         >
+            //         </input>
+            //         <div>
+            //             <input 
+            //                 placeholder = "Password" 
+            //                 type = {showPassword ? "password" : "text"}
+            //                 className = "input"
+            //             >
+            //             </input>
+            //             <button onClick = {showPwd}>{showPassword ? "Show" : "Hide"}</button>
+            //         </div>
+            //         <div>
+            //             <button className = "Btn">Login</button>
+            //             <button className = "Btn">Sign up</button>
+            //         </div>
+            //     </>
+            // );
+
+            // 4f, 4g
+            // const timeRef = React.useRef(null);
+            // const [time, setTime] = React.useState(dayjs().format('HH:mm:ss'));
+
+            // React.useEffect(() => {  
+            //     console.log('run code')
+            //     setInterval(() => {
+            //         setTime(dayjs().format('HH:mm:ss'))
+            //     }, 1000)
+            // }, []);
+
+            // return (
+            //     <>
+            //         <p ref = {timeRef}>Current time: {time}</p>
+            //     </>
+            // );
+
+            // 4h
+            const clickBtnRef = React.useRef(null);
+            const [count, setCount] = React.useState(0);
+            
+            function counter(){
+                setCount(count + 1)
+            }
+
+            function reset(){
+                setCount(0)
+            }
+
+            function autoClick(){
+                const buttonElem = clickBtnRef.current;
+                if (buttonElem){
+                    setInterval(() => {
+                        buttonElem.click()
+                    }, 1000)
+                }
+            }
+
+            return (
+                <div className = "btnWrapper">
+                    <button 
+                        onClick = {counter}
+                        ref = {clickBtnRef}
+                        className = "Btn"
+                    >
+                        Clicked {count} {count === 1 ? "time" : "times"}
+                    </button>
+                    <button onClick = {reset} className = "Btn">Reset</button>
+                    <button onClick = {autoClick} className = "Btn">Auto Click</button>
+                </div>
+            );
+        }
+        
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
