@@ -1,52 +1,92 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
+import { useState, useEffect } from "react";
+import dayjs from 'dayjs';
+import axios from "axios";
 import { Header } from "../components/Header";
 import './TrackingPage.css';
 
-export function TrackingPage() {
+export function TrackingPage({ cart }) {
+    const { orderId, productId } = useParams();
+    const [order, setOrder] = useState(null);
+
+    useEffect(() => {
+        const fetchTrackingData = async () => {
+            const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+            setOrder(response.data);
+        }
+        fetchTrackingData();
+    }, [orderId]);
+
+    if (!order) {
+        return null;
+    }
+
+    const orderProduct = order.products.find((orderProduct) => {
+        return orderProduct.productId === productId;
+    });
+
+    const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
+    const timePassedMs = dayjs().valueOf() - order.orderTimeMs;
+    let deliveryPercent = timePassedMs / totalDeliveryTimeMs * 100;
+
+    let isPerparing = false;
+    let isShipped = false;
+    let isDelivered = false;
+
+    if (deliveryPercent >= 100) {
+        deliveryPercent = 100;
+        isDelivered = true;
+    }
+    else if (deliveryPercent < 33) {
+        isPerparing = true;
+    }
+    else {
+        isShipped = true;
+    }
     return (
         <>
             <title>Tracking</title>
             <link rel="icon" type="image/png" href="/tracking-favicon.png" />
-            <Header />
+            <Header cart={cart} />
 
-            <div class="tracking-page">
-                <div class="order-tracking">
-                    <Link class="back-to-orders-link link-primary" to="/orders">
+
+            <div className="tracking-page">
+                <div className="order-tracking">
+                    <Link className="back-to-orders-link link-primary" to="/orders">
                         View all orders
                     </Link>
 
-                    <div class="delivery-date">
-                        Arriving on Monday, June 13
+                    <div className="delivery-date">
+                        {deliveryPercent === 100 ? "Delivered on " : "Arriving on "} {dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
                     </div>
 
-                    <div class="product-info">
-                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                    <div className="product-info">
+                        {orderProduct.product.name}
                     </div>
 
-                    <div class="product-info">
-                        Quantity: 1
+                    <div className="product-info">
+                        Quantity: {orderProduct.quantity}
                     </div>
+                    <img className="product-image" src={orderProduct.product.image} />
 
-                    <img class="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+                    <div className="progress-labels-container">
 
-                    <div class="progress-labels-container">
-                        <div class="progress-label">
+                        <div className={`progress-label ${isPerparing && 'current-status'}`}>
                             Preparing
                         </div>
-                        <div class="progress-label current-status">
+                        <div className={`progress-label" ${isShipped && 'current-status'}`}>
                             Shipped
                         </div>
-                        <div class="progress-label">
+                        <div className={`progress-label" ${isDelivered && 'current-status'}`}>
                             Delivered
                         </div>
                     </div>
 
-                    <div class="progress-bar-container">
-                        <div class="progress-bar"></div>
+                    <div className="progress-bar-container">
+                        <div className="progress-bar" style={{ width: `${deliveryPercent}%` }}></div>
                     </div>
                 </div>
             </div>
         </>
-
     );
 }
