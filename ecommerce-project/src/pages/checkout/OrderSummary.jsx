@@ -2,7 +2,7 @@ import { DeliveryDate } from "./DeliveryDate";
 import { CartItemDetails } from "./CartItemDetails";
 import { DeliveryOptions } from "./DeliveryOptions";
 
-export function OrderSummary({ deliveryOptions, cart }) {
+export function OrderSummary({ deliveryOptions, cart, loadCart }) {
     return (
         <>
             <div className="order-summary">
@@ -17,9 +17,9 @@ export function OrderSummary({ deliveryOptions, cart }) {
                             <DeliveryDate selectedDeliveryOption={selectedDeliveryOption} />
 
                             <div className="cart-item-details-grid">
-                                <CartItemDetails cartItem={cartItem} />
+                                <CartItemDetails cartItem={cartItem} loadCart={loadCart} />
 
-                                <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} />
+                                <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} loadCart={loadCart} />
                             </div>
                         </div>
                     );
